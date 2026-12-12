@@ -1,0 +1,141 @@
+
+version: 2
+
+
+models:
+   - name: order
+     description: Cleaned Instacart order-level information.
+     columns:
+      - name: order_id
+        tests:
+          - not_null
+      - name: user_id
+        tests:
+          - not_null
+
+   - name: products
+     description: Standardized product information.
+     columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
+
+   - name: dim_order
+     description: >
+      Transaction-level bridge fact connecting customer orders
+      to the products included in each order.
+
+     columns:
+      - name: order_key
+        description: Unique identifier of the customer order.
+        data_tests:
+          - not_null
+        
+
+      - name: product_key
+        description: Identifier of the product included in the order.
+        data_tests:
+          - not_null
+      
+
+      - name: reordered
+        description: Indicates whether the customer purchased this product previously.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+      - name: add_to_cart_order
+        description: Position in which the product was added to the cart.
+        data_tests:
+          - not_null
+
+   - name: dim_products
+     description: >
+      Product dimension containing product names, departments and aisles.
+
+     columns:
+      - name: product_key
+        description: Primary key of the product dimension.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        data_tests:
+          - not_null
+
+      - name: department
+        data_tests:
+          - not_null
+
+      - name: aisle
+        data_tests:
+          - not_null
+
+   - name: fact_orders
+     description: >
+      Order-item fact enriched with customer, order timing,
+      shopping behaviour and basket-size attributes.
+
+     columns:
+      - name: order_key
+        data_tests:
+          - not_null
+
+      - name: user_key
+        data_tests:
+          - not_null
+
+      - name: product_key
+        data_tests:
+          - not_null
+
+      - name: order_number
+        data_tests:
+          - not_null
+
+      - name: is_first_order
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+      - name: order_size_bucket
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Small
+                  - Medium
+                  - Large
+                  - Very Large
+
+      - name: day_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Sunday
+                  - Monday
+                  - Tuesday
+                  - Wednesday
+                  - Thursday
+                  - Friday
+                  - Saturday
+
+      - name: day_part
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Morning
+                  - Afternoon
+                  - Evening
+                  - Night

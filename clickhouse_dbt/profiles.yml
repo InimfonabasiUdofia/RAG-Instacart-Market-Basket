@@ -1,0 +1,13 @@
+clickhouse_dbt:
+  target: dev
+
+  outputs:
+    dev:
+      type: clickhouse
+      schema: default
+      host: coi72dx958.germanywestcentral.azure.clickhouse.cloud
+      port: 8443
+      user: default
+      password: ~1pwbIbCPd0_w
+      secure: True
+      threads: 4

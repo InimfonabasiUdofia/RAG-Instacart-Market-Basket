@@ -1,0 +1,192 @@
+[0m11:39:29.640185 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x79e61a1def90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x79e619b06000>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x79e61a1dfec0>]}
+
+
+============================== 11:39:29.694473 | f4883695-b940-419d-8993-feca34f35802 ==============================
+[0m11:39:29.694473 [info ] [MainThread]: Running with dbt=1.12.8
+[0m11:39:29.695817 [debug] [MainThread]: running dbt with arguments {'quiet': 'False', 'maximum_seed_size_mib': '1', 'profiles_dir': '/home/inimfonabasi2323/.dbt', 'fail_fast': 'False', 'cache_selected_only': 'False', 'log_cache_events': 'False', 'target_path': 'None', 'empty': 'None', 'invocation_command': 'dbt init clickhouse_dbt', 'printer_width': '80', 'log_format': 'default', 'warn_error': 'None', 'write_json': 'True', 'use_experimental_parser': 'False', 'hints_enabled': 'True', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'use_colors': 'True', 'debug': 'False', 'static_parser': 'True', 'indirect_selection': 'eager', 'introspect': 'True', 'log_path': 'logs', 'no_print': 'None', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m11:39:29.780177 [debug] [MainThread]: Starter project path: /home/inimfonabasi2323/instrat_cart/.venv/lib/python3.12/site-packages/dbt/include/starter_project
+[0m11:39:29.783188 [info ] [MainThread]: Setting up your profile.
+[0m11:39:51.946620 [info ] [MainThread]: No sample profile found for clickhouse.
+[0m11:39:51.953233 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m11:39:51.954311 [info ] [MainThread]: dbt version: 1.12.8
+[0m11:39:51.955261 [info ] [MainThread]: python version: 3.12.3
+[0m11:39:51.956036 [info ] [MainThread]: python path: /home/inimfonabasi2323/instrat_cart/.venv/bin/python
+[0m11:39:51.956773 [info ] [MainThread]: os info: Linux-6.18.55+-x86_64-with-glibc2.39
+[0m11:39:51.957500 [info ] [MainThread]: Using profiles dir at /home/inimfonabasi2323/.dbt
+[0m11:39:51.958235 [info ] [MainThread]: Using profiles.yml file at /home/inimfonabasi2323/.dbt/profiles.yml
+[0m11:39:51.958915 [info ] [MainThread]: Using dbt_project.yml file at /home/inimfonabasi2323/instrat_cart/clickhouse_dbt/dbt_project.yml
+[0m11:39:52.211248 [info ] [MainThread]: Configuration:
+[0m11:39:52.212080 [info ] [MainThread]:   profiles.yml file [[31mERROR not found[0m]
+[0m11:39:52.212839 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m11:39:52.213529 [info ] [MainThread]: Required dependencies:
+[0m11:39:52.214276 [debug] [MainThread]: Executing "git --help"
+[0m11:39:52.218256 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--config-env=<name>=<envvar>] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m11:39:52.218940 [debug] [MainThread]: STDERR: "b''"
+[0m11:39:52.219551 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m11:39:52.220182 [info ] [MainThread]: Connection test skipped since no profile was found
+[0m11:39:52.220886 [info ] [MainThread]: [31m1 check failed:[0m
+[0m11:39:52.221552 [info ] [MainThread]: dbt looked for a profiles.yml file in /home/inimfonabasi2323/.dbt/profiles.yml, but did
+not find one. For more information on configuring your profile, consult the
+documentation:
+
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m11:39:52.222377 [info ] [MainThread]: Your new dbt project "clickhouse_dbt" was created!
+Initialized new project in /home/inimfonabasi2323/instrat_cart/clickhouse_dbt/clickhouse_dbt
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m11:39:52.223072 [info ] [MainThread]: [31mYour profile may need adjustments. You can find the logs of `dbt debug` above[0m
+[0m11:39:52.224651 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 22.766043, "process_in_blocks": "5568", "process_kernel_time": 0.417046, "process_mem_max_rss": "137424", "process_out_blocks": "39256", "process_user_time": 6.068371}
+[0m11:39:52.225382 [debug] [MainThread]: Command `dbt init` succeeded at 11:39:52.225238 after 22.77 seconds
+[0m11:39:52.225965 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x79e61a268920>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x79e61915ab70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x79e61915ac60>]}
+[0m11:39:52.226604 [debug] [MainThread]: Flushing usage events
+[0m11:39:52.600824 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m11:49:39.708842 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f0da5dee0f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f0da6325340>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f0da59b68a0>]}
+
+
+============================== 11:49:39.713349 | 62188118-1bf4-46d7-8e10-cbf3fb3a06b0 ==============================
+[0m11:49:39.713349 [info ] [MainThread]: Running with dbt=1.12.8
+[0m11:49:39.714373 [debug] [MainThread]: running dbt with arguments {'target_path': 'None', 'use_experimental_parser': 'False', 'debug': 'False', 'log_path': 'logs', 'hints_enabled': 'True', 'profiles_dir': '/home/inimfonabasi2323/.dbt', 'no_print': 'None', 'warn_error': 'None', 'partial_parse': 'True', 'cache_selected_only': 'False', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'write_json': 'True', 'empty': 'None', 'maximum_seed_size_mib': '1', 'log_cache_events': 'False', 'log_format': 'default', 'use_colors': 'True', 'indirect_selection': 'eager', 'static_parser': 'True', 'printer_width': '80', 'fail_fast': 'False', 'version_check': 'True', 'introspect': 'True', 'send_anonymous_usage_stats': 'True', 'invocation_command': 'dbt debug'}
+[0m11:49:39.727502 [info ] [MainThread]: dbt version: 1.12.8
+[0m11:49:39.728341 [info ] [MainThread]: python version: 3.12.3
+[0m11:49:39.729015 [info ] [MainThread]: python path: /home/inimfonabasi2323/instrat_cart/.venv/bin/python
+[0m11:49:39.729674 [info ] [MainThread]: os info: Linux-6.18.55+-x86_64-with-glibc2.39
+[0m11:49:39.730375 [info ] [MainThread]: Using profiles dir at /home/inimfonabasi2323/.dbt
+[0m11:49:39.730987 [info ] [MainThread]: Using profiles.yml file at /home/inimfonabasi2323/.dbt/profiles.yml
+[0m11:49:39.731573 [info ] [MainThread]: Using dbt_project.yml file at /home/inimfonabasi2323/instrat_cart/dbt_project.yml
+[0m11:49:39.732222 [info ] [MainThread]: Configuration:
+[0m11:49:39.732798 [info ] [MainThread]:   profiles.yml file [[31mERROR not found[0m]
+[0m11:49:39.733387 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m11:49:39.734039 [info ] [MainThread]: Required dependencies:
+[0m11:49:39.734732 [debug] [MainThread]: Executing "git --help"
+[0m11:49:39.737691 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--config-env=<name>=<envvar>] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m11:49:39.738555 [debug] [MainThread]: STDERR: "b''"
+[0m11:49:39.739157 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m11:49:39.739742 [info ] [MainThread]: Connection test skipped since no profile was found
+[0m11:49:39.740501 [info ] [MainThread]: [31m2 checks failed:[0m
+[0m11:49:39.741136 [info ] [MainThread]: dbt looked for a profiles.yml file in /home/inimfonabasi2323/.dbt/profiles.yml, but did
+not find one. For more information on configuring your profile, consult the
+documentation:
+
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m11:49:39.741751 [info ] [MainThread]: Project loading failed for the following reason:
+ project path </home/inimfonabasi2323/instrat_cart/dbt_project.yml> not found
+
+[0m11:49:39.743310 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.15326978, "process_in_blocks": "0", "process_kernel_time": 0.175797, "process_mem_max_rss": "109476", "process_out_blocks": "24", "process_user_time": 2.200637}
+[0m11:49:39.744214 [debug] [MainThread]: Command `dbt debug` failed at 11:49:39.743976 after 0.15 seconds
+[0m11:49:39.744843 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f0da62199a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f0da55f61b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f0da486bce0>]}
+[0m11:49:39.745465 [debug] [MainThread]: Flushing usage events
+[0m11:49:40.130122 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m22:13:47.640634 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ff32f80ce00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ff32d773b60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ff32f914110>]}
+
+
+============================== 22:13:47.662984 | 95841dc5-7a5f-44a5-b260-bcbd78121897 ==============================
+[0m22:13:47.662984 [info ] [MainThread]: Running with dbt=1.12.8
+[0m22:13:47.664089 [debug] [MainThread]: running dbt with arguments {'send_anonymous_usage_stats': 'True', 'indirect_selection': 'eager', 'no_print': 'None', 'hints_enabled': 'True', 'printer_width': '80', 'version_check': 'True', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'use_colors': 'True', 'quiet': 'False', 'warn_error': 'None', 'invocation_command': 'dbt run', 'debug': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_path': 'logs', 'profiles_dir': '/home/inimfonabasi2323/.dbt', 'cache_selected_only': 'False', 'write_json': 'True', 'introspect': 'True', 'use_experimental_parser': 'False', 'static_parser': 'True', 'fail_fast': 'False', 'log_format': 'default', 'log_cache_events': 'False', 'empty': 'False', 'partial_parse': 'True'}
+[0m22:13:47.664966 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /home/inimfonabasi2323/instrat_cart/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m22:13:47.666320 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.14550631, "process_in_blocks": "728", "process_kernel_time": 0.163776, "process_mem_max_rss": "107680", "process_out_blocks": "8", "process_user_time": 2.224831}
+[0m22:13:47.667094 [debug] [MainThread]: Command `dbt run` failed at 22:13:47.666928 after 0.15 seconds
+[0m22:13:47.667682 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ff32d54a900>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ff32f80ce00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ff32c7399a0>]}
+[0m22:13:47.668296 [debug] [MainThread]: Flushing usage events
+[0m22:13:48.057554 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m09:47:26.870353 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fee7cd32180>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fee7c52b290>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fee7eaa43b0>]}
+
+
+============================== 09:47:26.898939 | fafa5e85-8b34-474d-9719-65c83c43b6ce ==============================
+[0m09:47:26.898939 [info ] [MainThread]: Running with dbt=1.12.8
+[0m09:47:26.900037 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'warn_error': 'None', 'no_print': 'None', 'profiles_dir': '/home/inimfonabasi2323/.dbt', 'log_path': 'logs', 'version_check': 'True', 'log_format': 'default', 'fail_fast': 'False', 'quiet': 'False', 'printer_width': '80', 'debug': 'False', 'partial_parse': 'True', 'invocation_command': 'dbt run --select gold', 'introspect': 'True', 'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'target_path': 'None', 'empty': 'False', 'write_json': 'True', 'static_parser': 'True', 'use_colors': 'True', 'hints_enabled': 'True', 'cache_selected_only': 'False'}
+[0m09:47:26.900949 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /home/inimfonabasi2323/instrat_cart/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m09:47:26.902382 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.1564627, "process_in_blocks": "488", "process_kernel_time": 0.21211, "process_mem_max_rss": "107832", "process_out_blocks": "16", "process_user_time": 2.235542}
+[0m09:47:26.903152 [debug] [MainThread]: Command `dbt run` failed at 09:47:26.902998 after 0.16 seconds
+[0m09:47:26.903763 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fee7c6d19a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fee7cd32180>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fee7ca4a1e0>]}
+[0m09:47:26.904407 [debug] [MainThread]: Flushing usage events
+[0m09:47:27.311981 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m09:47:53.882317 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7827331f6090>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x78273348cc80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x782736ad9760>]}
+
+
+============================== 09:47:53.886762 | b567cfde-4a27-40a9-a28f-2f95ec32a964 ==============================
+[0m09:47:53.886762 [info ] [MainThread]: Running with dbt=1.12.8
+[0m09:47:53.887662 [debug] [MainThread]: running dbt with arguments {'hints_enabled': 'True', 'warn_error': 'None', 'write_json': 'True', 'empty': 'False', 'send_anonymous_usage_stats': 'True', 'maximum_seed_size_mib': '1', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'introspect': 'True', 'target_path': 'None', 'indirect_selection': 'eager', 'use_colors': 'True', 'fail_fast': 'False', 'log_path': 'logs', 'version_check': 'True', 'log_format': 'default', 'static_parser': 'True', 'printer_width': '80', 'log_cache_events': 'False', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'invocation_command': 'dbt run --select Gold', 'profiles_dir': '/home/inimfonabasi2323/.dbt', 'debug': 'False', 'no_print': 'None'}
+[0m09:47:53.888533 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /home/inimfonabasi2323/instrat_cart/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m09:47:53.889862 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.12636667, "process_in_blocks": "0", "process_kernel_time": 0.179907, "process_mem_max_rss": "107804", "process_out_blocks": "8", "process_user_time": 2.204583}
+[0m09:47:53.890628 [debug] [MainThread]: Command `dbt run` failed at 09:47:53.890475 after 0.13 seconds
+[0m09:47:53.891212 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7827324792e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x782735a79ee0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7827326a00e0>]}
+[0m09:47:53.891878 [debug] [MainThread]: Flushing usage events
+[0m09:47:54.258245 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:40:44.933226 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7874e0a5e8d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7874e41b67b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7874e0be3f20>]}
+
+
+============================== 23:40:44.954096 | 00b7e6d9-6484-4a1f-a947-31c6d6d337dc ==============================
+[0m23:40:44.954096 [info ] [MainThread]: Running with dbt=1.12.8
+[0m23:40:44.955281 [debug] [MainThread]: running dbt with arguments {'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'log_cache_events': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'log_path': 'logs', 'quiet': 'False', 'hints_enabled': 'True', 'target_path': 'None', 'fail_fast': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'profiles_dir': '/home/inimfonabasi2323/.dbt', 'printer_width': '80', 'indirect_selection': 'eager', 'warn_error': 'None', 'version_check': 'True', 'debug': 'False', 'write_json': 'True', 'use_experimental_parser': 'False', 'invocation_command': 'dbt docs generate', 'introspect': 'True', 'use_colors': 'True', 'static_parser': 'True'}
+[0m23:40:44.956142 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /home/inimfonabasi2323/instrat_cart/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m23:40:44.957542 [debug] [MainThread]: Resource report: {"command_name": "generate", "command_success": false, "command_wall_clock_time": 0.14628667, "process_in_blocks": "488", "process_kernel_time": 0.195798, "process_mem_max_rss": "107500", "process_out_blocks": "8", "process_user_time": 2.097714}
+[0m23:40:44.958357 [debug] [MainThread]: Command `dbt docs generate` failed at 23:40:44.958205 after 0.15 seconds
+[0m23:40:44.958914 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7874e06ed250>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7874e41b67b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7874e2a3bd40>]}
+[0m23:40:44.959569 [debug] [MainThread]: Flushing usage events
+[0m23:40:45.342719 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:53:04.156266 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e402d41e2a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e402d41e480>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e402d41e9c0>]}
+
+
+============================== 23:53:04.162815 | ce4b3dc4-1507-4a27-b924-3dd9dd5b58b6 ==============================
+[0m23:53:04.162815 [info ] [MainThread]: Running with dbt=1.12.8
+[0m23:53:04.164182 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'printer_width': '80', 'fail_fast': 'False', 'maximum_seed_size_mib': '1', 'empty': 'None', 'use_experimental_parser': 'False', 'cache_selected_only': 'False', 'use_colors': 'True', 'write_json': 'True', 'log_format': 'default', 'introspect': 'True', 'warn_error': 'None', 'indirect_selection': 'eager', 'no_print': 'None', 'hints_enabled': 'True', 'quiet': 'False', 'static_parser': 'True', 'debug': 'False', 'log_path': 'logs', 'log_cache_events': 'False', 'invocation_command': 'dbt test', 'target_path': 'None', 'profiles_dir': '/home/inimfonabasi2323/.dbt', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m23:53:04.165148 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /home/inimfonabasi2323/instrat_cart/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m23:53:04.166796 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": false, "command_wall_clock_time": 0.12977909, "process_in_blocks": "0", "process_kernel_time": 0.174827, "process_mem_max_rss": "107940", "process_out_blocks": "16", "process_user_time": 2.095411}
+[0m23:53:04.167889 [debug] [MainThread]: Command `dbt test` failed at 23:53:04.167723 after 0.13 seconds
+[0m23:53:04.168529 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e402bfa7dd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e402d511460>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e402c62d880>]}
+[0m23:53:04.169243 [debug] [MainThread]: Flushing usage events
+[0m23:53:04.552634 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:23:52.415911 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a25c06a5c10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a25c0c03830>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a25c04dcf50>]}
+
+
+============================== 13:23:52.439024 | 2ddf694c-28e6-4c25-9dbf-b9b3f555dfb6 ==============================
+[0m13:23:52.439024 [info ] [MainThread]: Running with dbt=1.12.8
+[0m13:23:52.440154 [debug] [MainThread]: running dbt with arguments {'profiles_dir': '/home/inimfonabasi2323/.dbt', 'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'quiet': 'False', 'printer_width': '80', 'log_path': 'logs', 'empty': 'False', 'hints_enabled': 'True', 'target_path': 'None', 'invocation_command': 'dbt run', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'cache_selected_only': 'False', 'maximum_seed_size_mib': '1', 'use_colors': 'True', 'log_format': 'default', 'introspect': 'True', 'write_json': 'True', 'debug': 'False', 'warn_error': 'None', 'indirect_selection': 'eager', 'static_parser': 'True', 'use_experimental_parser': 'False', 'version_check': 'True', 'fail_fast': 'False', 'no_print': 'None'}
+[0m13:23:52.441048 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /home/inimfonabasi2323/instrat_cart/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m13:23:52.442417 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.14708452, "process_in_blocks": "61432", "process_kernel_time": 0.233917, "process_mem_max_rss": "107868", "process_out_blocks": "8", "process_user_time": 2.294429}
+[0m13:23:52.443260 [debug] [MainThread]: Command `dbt run` failed at 13:23:52.443092 after 0.15 seconds
+[0m13:23:52.443868 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a25bf7721e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a25c06a5c10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a25c127e240>]}
+[0m13:23:52.444515 [debug] [MainThread]: Flushing usage events
+[0m13:23:52.821077 [debug] [MainThread]: An error was encountered while trying to flush usage events
