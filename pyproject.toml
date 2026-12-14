@@ -1,0 +1,23 @@
+[project]
+name = "instrat-cart"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "apscheduler>=3.11,<4",
+    "clickhouse-connect>=1.14.0",
+    "fastapi>=0.168.0",
+    "langchain>=1.6.0",
+    "langchain-core>=1.9.4",
+    "langchain-ollama>=1.2.0",
+    "langchain-qdrant>=1.1.0",
+    "langchain-text-splitters>=1.2.0",
+    "ollama>=0.6.5",
+    "pandas>=3.1.2",
+    "pydantic-settings>=2.16.4",
+    "python-dotenv>=1.2.4",
+    "qdrant-client>=1.20.1",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[tool.uv]
+package = false

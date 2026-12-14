@@ -1,57 +1,34 @@
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, BackgroundTasks
+from pydantic import BaseModel
+from apscheduler.schedulers.background import BackgroundScheduler
+from .embedding_job import run_embedding_job
+from .rag import answer_question
 
-from fastapi import FastAPI, HTTPException
+scheduler = BackgroundScheduler()
 
-from app.config import settings
-from app.services.warehouse import test_warehouse_connection
-from app.services.qdrant_service import test_qdrant_connection
-from app.services.llm import test_ollama_connection
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # twice a day: 06:00 and 18:00
+    scheduler.add_job(run_embedding_job, "cron", hour="6,18", id="embed_twice_daily")
+    scheduler.start()
+    yield
+    scheduler.shutdown()
 
+app = FastAPI(title="Warehouse RAG", lifespan=lifespan)
 
-app = FastAPI(
-    title=settings.app_name,
-    description="RAG API for the Instacart Gold Data Warehouse",
-    version="1.0.0"
-)
+class Question(BaseModel):
+    question: str
 
+@app.post("/ask")
+def ask(body: Question):
+    return answer_question(body.question)
 
-@app.get("/")
-def root():
-
-    return {
-        "application": settings.app_name,
-        "status": "running"
-    }
-
+@app.post("/embed/run")
+def trigger_embedding(background: BackgroundTasks):
+    background.add_task(run_embedding_job)
+    return {"status": "embedding job started"}
 
 @app.get("/health")
 def health():
-
-    services = {}
-
-    try:
-        test_warehouse_connection()
-        services["clickhouse"] = "connected"
-    except Exception:
-        services["clickhouse"] = "disconnected"
-
-    try:
-        test_qdrant_connection()
-        services["qdrant"] = "connected"
-    except Exception:
-        services["qdrant"] = "disconnected"
-
-    try:
-        test_ollama_connection()
-        services["ollama"] = "connected"
-    except Exception:
-        services["ollama"] = "disconnected"
-
-    healthy = all(
-        value == "connected"
-        for value in services.values()
-    )
-
-    return {
-        "status": "healthy" if healthy else "degraded",
-        "services": services
-    }
+    return {"status": "ok"}
