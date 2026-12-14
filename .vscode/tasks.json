@@ -1,0 +1,19 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run FastAPI (local)",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-lc",
+				"cd Rag_System/app && PYTHONPATH=.. uv run --no-project --with fastapi --with uvicorn --with pydantic-settings --with apscheduler==3.11.0 --with requests --with python-dotenv --with clickhouse-connect --with qdrant-client uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload"
+			],
+			"isBackground": true,
+			"problemMatcher": [
+				"$python"
+			],
+			"group": "build"
+		}
+	]
+}
