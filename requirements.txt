@@ -1,0 +1,7 @@
+apache-airflow-providers-fab
+apache-airflow-providers-postgres
+clickhouse-connect
+qdrant-client
+ollama
+pandas
+python-dotenv

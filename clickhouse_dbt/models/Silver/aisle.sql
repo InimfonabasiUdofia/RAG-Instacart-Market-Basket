@@ -4,13 +4,18 @@
     order_by='(aisle_id)'
 ) }}
 
-SELECT
-    distinct
-    aisle_id AS aisle_id,
-    trim(aisle) AS aisle
+WITH cleaned AS (
+    SELECT
+        toUInt32OrNull(toString(aisle_id)) AS aisle_id,
+        trim(aisle)                        AS aisle
+    FROM {{ source('bronze', 'aisles') }}
+)
 
-FROM {{ source('bronze', 'aisles') }}
-
-
+SELECT DISTINCT
+    assumeNotNull(aisle_id) AS aisle_id,
+    assumeNotNull(aisle)    AS aisle
+FROM cleaned
 WHERE
     aisle_id IS NOT NULL
+    AND aisle IS NOT NULL
+    AND aisle != ''

@@ -3,23 +3,83 @@ version: 2
 
 
 models:
+   - name: aisle
+     description: Cleaned Instacart aisle lookup data.
+     columns:
+      - name: aisle_id
+        data_tests:
+          - not_null
+          - unique
+      - name: aisle
+        data_tests:
+          - not_null
+
+   - name: departments
+     description: Cleaned Instacart department lookup data.
+     columns:
+      - name: department_id
+        data_tests:
+          - not_null
+          - unique
+      - name: department
+        data_tests:
+          - not_null
+
    - name: order
      description: Cleaned Instacart order-level information.
      columns:
       - name: order_id
-        tests:
+        data_tests:
           - not_null
+          - unique
       - name: user_id
-        tests:
+        data_tests:
           - not_null
+      - name: order_number
+        data_tests:
+          - not_null
+      - name: order_dow
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4, 5, 6]
+
+   - name: order_products
+     description: Cleaned order-product transaction line items.
+     columns:
+      - name: order_id
+        data_tests:
+          - not_null
+      - name: product_id
+        data_tests:
+          - not_null
+      - name: add_to_cart_order
+        data_tests:
+          - not_null
+      - name: reordered
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
 
    - name: products
      description: Standardized product information.
      columns:
       - name: product_id
-        tests:
+        data_tests:
           - not_null
           - unique
+      - name: product_name
+        data_tests:
+          - not_null
+      - name: aisle_id
+        data_tests:
+          - not_null
+      - name: department_id
+        data_tests:
+          - not_null
 
    - name: dim_order
      description: >
@@ -139,3 +199,89 @@ models:
                   - Afternoon
                   - Evening
                   - Night
+
+   - name: OBT
+     description: >
+       Denormalized One Big Table at (order_key, product_key) grain combining
+       order-item transactions, customer order attributes, and product metadata.
+     columns:
+      - name: order_key
+        data_tests:
+          - not_null
+
+      - name: product_key
+        data_tests:
+          - not_null
+
+      - name: user_key
+        data_tests:
+          - not_null
+
+      - name: reordered
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+      - name: is_first_order
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+      - name: is_weekend
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+      - name: order_size_bucket
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Small
+                  - Medium
+                  - Large
+                  - Very Large
+
+      - name: day_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Sunday
+                  - Monday
+                  - Tuesday
+                  - Wednesday
+                  - Thursday
+                  - Friday
+                  - Saturday
+
+      - name: day_part
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Morning
+                  - Afternoon
+                  - Evening
+                  - Night
+
+      - name: product_name
+        data_tests:
+          - not_null
+
+      - name: department
+        data_tests:
+          - not_null
+
+      - name: aisle
+        data_tests:
+          - not_null

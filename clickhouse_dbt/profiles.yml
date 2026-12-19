@@ -5,9 +5,9 @@ clickhouse_dbt:
     dev:
       type: clickhouse
       schema: default
-      host: coi72dx958.germanywestcentral.azure.clickhouse.cloud
-      port: 8443
-      user: default
-      password: ~1pwbIbCPd0_w
-      secure: True
+      host: "{{ env_var('CLICKHOUSE_HOST') }}"
+      port: "{{ env_var('CLICKHOUSE_PORT', '8443') | as_number }}"
+      user: "{{ env_var('CLICKHOUSE_USER') }}"
+      password: "{{ env_var('CLICKHOUSE_PASSWORD') }}"
+      secure: "{{ env_var('CLICKHOUSE_SECURE', 'true') | as_bool }}"
       threads: 4

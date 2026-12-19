@@ -1,73 +1,67 @@
-# Instacart Market Basket Analytics and RAG
+# Instacart Market Basket Analytics & Local RAG
 
-This project combines an Instacart ClickHouse/dbt warehouse with a Python ingestion script that turns product-level warehouse data into vector embeddings.
+A ClickHouse + dbt analytics warehouse paired with a FastAPI RAG service. Product metrics from ClickHouse (`OBT.OBT`) are embedded into Qdrant using **local Ollama** (`nomic-embed-text`) and questions are answered by a local Ollama model (`qwen3:0.6b` by default). No cloud LLM or API token is required.
 
-The ingestion script:
+## Architecture
 
-- Reads aggregated product data from `OBT.OBT` in ClickHouse.
-- Builds a natural-language document for each product.
-- Generates embeddings with Ollama.
-- Stores the documents and embeddings in a Qdrant collection.
-- Uses deterministic UUIDs so rerunning ingestion updates products instead of duplicating them.
+1. **Data Warehouse (`clickhouse_dbt/`)**
+   - **Bronze**: Raw `orders`, `products`, `aisles`, `departments`, and `order_products` tables in ClickHouse.
+   - **Silver**: Type casting, whitespace trimming, empty-string filtering, and range validation.
+   - **Gold**: `dim_products`, `dim_order`, and `fact_orders`.
+   - **OBT (`OBT.OBT`)**: Atomic `MergeTree()` table at `(order_key, product_key)` grain.
 
-## Repository layout
+2. **RAG & Serving (`Rag_System/app/`)**
+   - Aggregates products from `OBT.OBT` into natural-language documents with deterministic UUID5 IDs.
+   - Embeds documents with local Ollama and stores them in Qdrant.
+   - Answers questions via `POST /ask` using Qdrant similarity retrieval + local Ollama chat generation, stripping `<think>` blocks from reasoning models.
+   - Background embedding jobs run via `/embed/run` and are scheduled twice daily at `06:00` and `18:00`.
+
+## Repository Layout
 
 | Path | Purpose |
 |---|---|
-| `Rag_System/app/rag.py` | ClickHouse-to-Ollama-to-Qdrant ingestion script |
+| `Rag_System/app/rag.py` | Settings, ClickHouse fetch, local Ollama embeddings/LLM, Qdrant ingestion, `answer_question` |
+| `Rag_System/app/embedding_job.py` | Thread-locked background job runner and status tracker |
+| `Rag_System/app/main.py` | FastAPI app (`/`, `/health`, `/ask`, `/embed/run`, `/embed/status`) and APScheduler |
 | `Rag_System/app/.env.example` | Environment configuration template |
-| `Rag_System/app/config.py` | Pydantic application settings |
-| `Rag_System/app/main.py` | FastAPI routes and scheduled embedding job |
-| `clickhouse_dbt/` | dbt models and ClickHouse profile |
-| `Doc/catolog.md` | Data catalog |
-| `Doc/instacart_erd_v2.drawio.png` | Entity relationship diagram |
-| `docker-compose.yml` | Local Qdrant and Ollama services |
+| `clickhouse_dbt/` | dbt models, tests (`schema.yml`), and profile |
+| `tests/test_rag.py` | Unit tests |
+| `Doc/catolog.md` | Warehouse data catalog and grain definitions |
+| `docker-compose.yml` | Local Qdrant container (`127.0.0.1:6333`) |
 | `pyproject.toml` / `uv.lock` | Python dependencies and lockfile |
 
 ## Requirements
 
-- Python 3.14
-- [uv](https://docs.astral.sh/uv/)
-- Docker with Docker Compose
-- Access to a ClickHouse instance containing `OBT.OBT`
+- Python 3.14 managed by `uv`
+- Local Ollama running at `http://localhost:11434`
+- Docker with Docker Compose (for local Qdrant)
+- Access to ClickHouse containing `OBT.OBT`
 
-## Install Python dependencies
+## Quickstart
 
-From the repository root:
+### 1. Install dependencies
 
 ```bash
 uv sync
 ```
 
-## Start Qdrant and Ollama
-
-Start the local containers:
+### 2. Start Qdrant
 
 ```bash
-docker compose up -d qdrant ollama ollama-init
-```
-
-The Compose configuration starts:
-
-- Qdrant at `http://localhost:6333`
-- Ollama at `http://localhost:11434`
-- The `ollama-init` helper, which pulls `all-minilm` and `llama3.2:3b`
-
-Verify Ollama:
-
-```bash
-curl http://localhost:11434/api/tags
-```
-
-Verify Qdrant:
-
-```bash
+docker compose up -d qdrant
 curl http://localhost:6333/readyz
 ```
 
-## Configure the environment
+### 3. Pull local Ollama models
 
-Copy `Rag_System/app/.env.example` to `Rag_System/app/.env` and set your ClickHouse credentials:
+```bash
+ollama pull nomic-embed-text
+ollama pull qwen3:0.6b
+```
+
+### 4. Configure `.env`
+
+Copy `Rag_System/app/.env.example` to `Rag_System/app/.env` or edit the repository-root `.env`. Both locations are loaded; the app-local file takes precedence.
 
 ```dotenv
 # ClickHouse
@@ -76,102 +70,89 @@ CLICKHOUSE_PORT=8443
 CLICKHOUSE_USER=your-clickhouse-user
 CLICKHOUSE_PASSWORD=your-clickhouse-password
 CLICKHOUSE_DATABASE=OBT
+CLICKHOUSE_TABLE=OBT.OBT
 CLICKHOUSE_SECURE=true
 
 # Qdrant
 QDRANT_URL=http://localhost:6333
+QDRANT_API_KEY=
 QDRANT_COLLECTION=instacart_knowledge
 
-# Ollama
-OLLAMA_HOST=http://localhost:11434
-OLLAMA_EMBED_MODEL=all-minilm:latest
-OLLAMA_LLM_MODEL=llama3.2:3b
+# Local Ollama
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_EMBED_MODEL=nomic-embed-text
+OLLAMA_LLM_MODEL=qwen3:0.6b
+OLLAMA_TIMEOUT_SECONDS=300
+
+# API Security
+API_KEY=your-api-key
+
+# Timezone
+TIMEZONE=Africa/Lagos
+SCHEDULER_TIMEZONE=UTC
 ```
 
-Do not commit real credentials.
+> Never commit real credentials. `.env` is gitignored.
 
-## Run the ingestion script
-
-Run it from the repository root:
+### 5. Run initial ingestion
 
 ```bash
-uv run python Rag_System/app/rag.py
+uv run python -m Rag_System.app.rag
 ```
 
-The script loads `Rag_System/app/.env` itself. It aggregates approximately 49,685 products, so embedding ingestion can take several minutes. It processes documents in batches of 64 and reports progress as it runs.
+The script fetches products from ClickHouse, creates the Qdrant collection if needed, embeds documents with local Ollama, and stores them in Qdrant.
 
-Example output:
-
-```text
-Retrieved 49685 products
-Ingested 64/49685
-Ingested 128/49685
-...
-Done!
-```
-
-The script uses `OLLAMA_EMBED_MODEL`, falling back to `all-minilm:latest` if the variable is absent. If a model is missing, Ollama returns an HTTP 404. Pull it with:
-
-```bash
-docker compose exec ollama ollama pull all-minilm
-```
-
-If Ollama is running outside Docker, use:
-
-```bash
-ollama pull all-minilm
-```
-
-## Inspect Qdrant
-
-After ingestion, inspect the collection:
+Inspect the collection:
 
 ```bash
 curl http://localhost:6333/collections/instacart_knowledge
 ```
 
-The default collection name used by `rag.py` is `instacart_knowledge` because `QDRANT_COLLECTION` is read from the environment. If the variable is absent, the script falls back to `documents_rag`.
+### 6. Start the FastAPI server
 
-## Build the dbt warehouse
+```bash
+uv run uvicorn Rag_System.app.main:app --host 127.0.0.1 --port 8000
+```
 
-The dbt project is in `clickhouse_dbt/`. It expects a ClickHouse `bronze` schema containing:
+Swagger docs: `http://127.0.0.1:8000/docs`
 
-- `orders`
-- `products`
-- `aisles`
-- `departments`
-- `order_products`
+## API Endpoints
 
-Install and run dbt from the project directory:
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| `GET` | `/` | Public | Application status |
+| `GET` | `/health` | Public | Health, collection, and embedding job state |
+| `POST` | `/ask` | `X-API-Key` | Ask a question; returns `answer` + `sources` |
+| `POST` | `/embed/run` | `X-API-Key` | Start a background embedding job (`409` if running) |
+| `GET` | `/embed/status` | `X-API-Key` | Last/current embedding job status |
+
+`API_KEY` must be configured for protected endpoints. Pass it as `X-API-Key: <your-api-key>`.
+
+```bash
+curl -X POST http://127.0.0.1:8000/ask \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: your-api-key" \
+  -d '{"question": "Which produce items have the highest reorder rates?"}'
+```
+
+## Build the dbt Warehouse
 
 ```bash
 uv tool install dbt-clickhouse
+set -a && source Rag_System/app/.env && set +a
 cd clickhouse_dbt
 dbt debug --profiles-dir .
 dbt run --profiles-dir .
 dbt test --profiles-dir .
 ```
 
-Configure `clickhouse_dbt/profiles.yml` for the target ClickHouse instance. Keep passwords out of version control.
+## Troubleshooting
 
-## API
+- **Ollama model not found**: run `ollama pull nomic-embed-text` and `ollama pull qwen3:0.6b` (or update `OLLAMA_LLM_MODEL`).
+- **Qdrant not ready**: run `docker compose up -d qdrant` and check `curl http://localhost:6333/readyz`.
+- **Qdrant dimension mismatch**: recreate the collection or change `QDRANT_COLLECTION` if switching embedding models.
+- **`401 Invalid API key`**: send `X-API-Key` matching `API_KEY` from `.env`.
 
-`Rag_System/app/main.py` defines these endpoints:
+## Data Documentation
 
-| Method | Path | Behavior |
-|---|---|---|
-| `GET` | `/health` | Returns `{"status": "ok"}` |
-| `POST` | `/ask` | Accepts `{"question": "..."}` and returns an answer |
-| `POST` | `/embed/run` | Starts an embedding job in the background |
-
-The application also schedules embedding jobs daily at 06:00 and 18:00 in the server's local timezone. After the missing implementations described below are added, launch the API with:
-
-```bash
-uv run uvicorn Rag_System.app.main:app --reload
-```
-
-The API cannot be started yet: `main.py` imports `run_embedding_job` from `Rag_System/app/embedding_job.py` and `answer_question` from `Rag_System/app/rag.py`, but those implementations are not currently present. The standalone ingestion script remains available as documented above.
-
-## Data documentation
-
-See [data catalog](Doc/catolog.md) for table descriptions, grains, and relationships across the Bronze, Silver, Gold, and OBT layers.
+See [Doc/catolog.md](Doc/catolog.md) for Bronze, Silver, Gold, and OBT table descriptions, grains, and relationships.
