@@ -226,6 +226,11 @@ Tests stub optional heavy dependencies and exercise table-name validation, deter
 - **`404` collection on `/ask`**: run `uv run python -m Rag_System.app.rag` first to create and populate the collection.
 - **dbt connection fails**: confirm `CLICKHOUSE_*` env vars are exported and reachable; run `dbt debug --profiles-dir .` from `clickhouse_dbt/`.
 
-## Data documentation
+## Documentation
 
-See [Doc/catolog.md](Doc/catolog.md) for Bronze, Silver, Gold, and OBT table descriptions, grains, column definitions, and relationships.
+| Document | File | Description |
+|---|---|---|
+| Full project documentation | [`Doc/documentation.md`](Doc/documentation.md) | Architecture diagrams, implementation steps, FastAPI output (output 1), Streamlit outputs (outputs 2 & 3), API reference, configuration, and troubleshooting |
+| Data catalog | [`Doc/catolog.md`](Doc/catolog.md) | Bronze, Silver, Gold, and OBT table descriptions, grains, column definitions, relationships, and business terminology |
+
+For detailed schema and grain definitions, see [`Doc/catolog.md`](Doc/catolog.md). For end-to-end implementation steps and sample outputs, see [`Doc/documentation.md`](Doc/documentation.md).
