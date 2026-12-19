@@ -261,7 +261,7 @@ curl -X POST http://127.0.0.1:8000/ask \
 }
 ```
 
-![FastAPI RAG output — /ask response](output1.png)
+![FastAPI RAG output — /ask response](output1.PNG)
 
 > Place your FastAPI `/ask` screenshot as `Doc/output1.png`.
 
@@ -288,7 +288,7 @@ Embedding jobs also run automatically at `06:00` and `18:00` (scheduler timezone
 
 The app displays the generated ClickHouse SQL query and the query results as a dataframe, with an option to download as CSV.
 
-![Streamlit AI search — SQL generation and results](output2.png)
+![Streamlit AI search — SQL generation and results](output2.PNG)
 
 > Place your Streamlit SQL/results screenshot as `Doc/output2.png`.
 
@@ -296,7 +296,7 @@ The app displays the generated ClickHouse SQL query and the query results as a d
 
 The app includes a "Visualize" tab that renders a bar chart from the query results (category vs. numeric measure).
 
-![Streamlit AI search — visualization](output3.png)
+![Streamlit AI search — visualization](output3.PNG)
 
 > Place your Streamlit visualization screenshot as `Doc/output3.png`.
 
